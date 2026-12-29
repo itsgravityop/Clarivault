@@ -10,7 +10,7 @@
 
 #include "llama.h"
 
-#define LOG_TAG "StillnoteLlama"
+#define LOG_TAG "ClarivaultLlama"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
@@ -243,7 +243,7 @@ std::string format_prompt_for_model(
 } // namespace
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_app_stillnote_ai_LlamaNativeBridge_nativeLoadFromFd(
+Java_app_clarivault_ai_LlamaNativeBridge_nativeLoadFromFd(
     JNIEnv* /* env */,
     jobject /* thiz */,
     jint fd,
@@ -304,7 +304,7 @@ Java_app_stillnote_ai_LlamaNativeBridge_nativeLoadFromFd(
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_app_stillnote_ai_LlamaNativeBridge_nativeLoad(
+Java_app_clarivault_ai_LlamaNativeBridge_nativeLoad(
     JNIEnv* env,
     jobject /* thiz */,
     jstring jModelPath,
@@ -346,31 +346,31 @@ Java_app_stillnote_ai_LlamaNativeBridge_nativeLoad(
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_app_stillnote_ai_LlamaNativeBridge_nativeGetLastError(JNIEnv* env, jobject /* thiz */) {
+Java_app_clarivault_ai_LlamaNativeBridge_nativeGetLastError(JNIEnv* env, jobject /* thiz */) {
     std::lock_guard<std::mutex> lock(g_mutex);
     return new_java_utf8_string(env, g_lastError.data(), g_lastError.size());
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_app_stillnote_ai_LlamaNativeBridge_nativeGetModelDesc(JNIEnv* env, jobject /* thiz */) {
+Java_app_clarivault_ai_LlamaNativeBridge_nativeGetModelDesc(JNIEnv* env, jobject /* thiz */) {
     std::lock_guard<std::mutex> lock(g_mutex);
     return new_java_utf8_string(env, g_modelDesc.data(), g_modelDesc.size());
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_app_stillnote_ai_LlamaNativeBridge_nativeUnload(JNIEnv* /* env */, jobject /* thiz */) {
+Java_app_clarivault_ai_LlamaNativeBridge_nativeUnload(JNIEnv* /* env */, jobject /* thiz */) {
     std::lock_guard<std::mutex> lock(g_mutex);
     unload_locked();
     LOGI("Model unloaded — RAM released");
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_app_stillnote_ai_LlamaNativeBridge_nativeCancel(JNIEnv* /* env */, jobject /* thiz */) {
+Java_app_clarivault_ai_LlamaNativeBridge_nativeCancel(JNIEnv* /* env */, jobject /* thiz */) {
     g_cancel.store(true);
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_app_stillnote_ai_LlamaNativeBridge_nativeGenerate(
+Java_app_clarivault_ai_LlamaNativeBridge_nativeGenerate(
     JNIEnv* env,
     jobject /* thiz */,
     jstring jSystemPrompt,

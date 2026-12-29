@@ -8,16 +8,16 @@ plugins {
 val enableLlamaNative: Boolean = (findProperty("enableLlamaNative") as? String)?.toBoolean() ?: false
 
 android {
-    namespace = "app.stillnote"
+    namespace = "app.clarivault"
     compileSdk = 34
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "app.stillnote"
+        applicationId = "app.clarivault"
         minSdk = 26
         targetSdk = 34
-        versionCode = 11
-        versionName = "0.4.0"
+        versionCode = 12
+        versionName = "0.5.0"
 
         // Keep APK lightweight by targeting modern 64-bit ARM devices only.
         ndk {

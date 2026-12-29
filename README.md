@@ -4,6 +4,12 @@ A lightweight, calm, offline-first Markdown note, daily journal, and task manage
 
 Zero network permissions are declared in `AndroidManifest.xml`. Everything stays on your phone.
 
+## Download APK
+
+- **Latest (`v0.5.0`, `arm64-v8a`):** [**Download Clarivault-v0.5.0.apk**](https://github.com/itsgravityop/Clarivault/raw/main/releases/Clarivault-v0.5.0.apk)
+  - Android 8.0+ (`minSdk = 26`, `targetSdk = 34`, package ID `app.clarivault`)
+  - Includes native `llama.cpp` (`arm64-v8a`). Bring your own `.gguf` model file on-device via **Settings → Pick .gguf model file from phone…**.
+
 ## Features
 
 - **Tasks (landing screen)**
@@ -43,6 +49,8 @@ Clarivault/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle.properties
+├── releases/
+│   └── Clarivault-v0.5.0.apk
 └── app/
     ├── build.gradle.kts
     └── src/main/
@@ -50,8 +58,8 @@ Clarivault/
         ├── cpp/
         │   ├── CMakeLists.txt
         │   └── llama_jni.cpp
-        └── java/app/stillnote/   (kept for seamless upgrades over pre-v0.4.0 installs)
-            ├── StillnoteApp.kt
+        └── java/app/clarivault/
+            ├── ClarivaultApp.kt
             ├── MainActivity.kt
             ├── data/   (Models, MarkdownCodec, VaultRepository, VaultIndexDb, SettingsStore)
             ├── ai/     (LlamaEngine, AiToolGrammar, LocalAiController)
@@ -74,7 +82,7 @@ Clarivault/
 
 ## Current Version
 
-- **v0.4.0** (`versionCode = 11`, `minSdk = 26`, `targetSdk = 34`, `arm64-v8a`) — rebranded from Stillnote to **Clarivault** with the new app icon.
+- **v0.5.0** (`versionCode = 12`, package ID `app.clarivault`, `minSdk = 26`, `targetSdk = 34`, `arm64-v8a`) — full package rename to `app.clarivault`, new launcher icon, and direct APK download in `releases/`.
 
 ## Planned Next Additions
 
