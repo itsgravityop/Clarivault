@@ -18,7 +18,12 @@ class VaultRepository(
     private val indexDb: VaultIndexDb
 ) {
     private val defaultRoot: File
-        get() = File(context.filesDir, "StillnoteVault").apply { mkdirs() }
+        get() {
+            // Preserve existing StillnoteVault folder on upgrades so user notes are never hidden.
+            val legacy = File(context.filesDir, "StillnoteVault")
+            if (legacy.exists() && legacy.listFiles()?.isNotEmpty() == true) return legacy
+            return File(context.filesDir, "ClarivaultVault").apply { mkdirs() }
+        }
 
     suspend fun loadAll(treeUriString: String?): List<NoteFile> = withContext(Dispatchers.IO) {
         val loaded = if (!treeUriString.isNullOrBlank()) {
@@ -173,13 +178,13 @@ class VaultRepository(
                 body = MarkdownCodec.tasksToMarkdown(seedTasks, todayStr)
             ),
             NoteFile(
-                relativePath = "Notes/Welcome to Stillnote.md",
+                relativePath = "Notes/Welcome to Clarivault.md",
                 folder = "Notes",
                 date = todayStr,
                 updatedAt = System.currentTimeMillis(),
                 tags = listOf("welcome", "guide"),
                 body = """
-                    # Welcome to Stillnote
+                    # Welcome to Clarivault
 
                     Everything you write here is stored as plain `.md` files inside your chosen vault folder.
 

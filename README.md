@@ -1,4 +1,4 @@
-# Stillnote (Android)
+# Clarivault (Android)
 
 A lightweight, calm, offline-first Markdown note, daily journal, and task manager for Android — built with Kotlin, Jetpack Compose, Material 3, and local **GGUF** inference via `llama.cpp` (tested with **Qwen 3.5**, **Gemma 3**, and **Ministral**).
 
@@ -39,7 +39,7 @@ Zero network permissions are declared in `AndroidManifest.xml`. Everything stays
 ## Project Structure
 
 ```text
-Stillnote/
+Clarivault/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradle.properties
@@ -50,7 +50,7 @@ Stillnote/
         ├── cpp/
         │   ├── CMakeLists.txt
         │   └── llama_jni.cpp
-        └── java/app/stillnote/
+        └── java/app/stillnote/   (kept for seamless upgrades over pre-v0.4.0 installs)
             ├── StillnoteApp.kt
             ├── MainActivity.kt
             ├── data/   (Models, MarkdownCodec, VaultRepository, VaultIndexDb, SettingsStore)
@@ -70,11 +70,11 @@ Stillnote/
    gradle assembleDebug
    ```
    *(To build the UI without compiling native `llama.cpp`, set `enableLlamaNative=false` in `gradle.properties`.)*
-4. On your phone, open **Stillnote → Settings → Pick .gguf model file from phone…** and select a compatible `.gguf` file (e.g., Qwen 3.5 4B, Gemma 3 4B/1B, or Ministral 3B).
+4. On your phone, open **Clarivault → Settings → Pick .gguf model file from phone…** and select a compatible `.gguf` file (e.g., Qwen 3.5 4B, Gemma 3 4B/1B, or Ministral 3B).
 
 ## Current Version
 
-- **v0.3.5** (`versionCode = 10`, `minSdk = 26`, `targetSdk = 34`, `arm64-v8a`)
+- **v0.4.0** (`versionCode = 11`, `minSdk = 26`, `targetSdk = 34`, `arm64-v8a`) — rebranded from Stillnote to **Clarivault** with the new app icon.
 
 ## Planned Next Additions
 

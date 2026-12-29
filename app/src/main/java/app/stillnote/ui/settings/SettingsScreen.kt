@@ -227,7 +227,7 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    if (settings.pinEnabled) "PIN required when opening Stillnote" else "Lock the app with a 4-digit PIN",
+                    if (settings.pinEnabled) "PIN required when opening Clarivault" else "Lock the app with a 4-digit PIN",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)

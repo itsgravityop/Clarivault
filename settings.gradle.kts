@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Stillnote"
+rootProject.name = "Clarivault"
 include(":app")

@@ -65,7 +65,7 @@ fun PinLockScreen(
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Text("Stillnote", style = MaterialTheme.typography.headlineSmall)
+            Text("Clarivault", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(6.dp))
             Text(
                 text = error ?: "Enter your 4-digit PIN to unlock",
@@ -116,7 +116,7 @@ fun PinSetupDialog(
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = error ?: "Used to unlock Stillnote on launch.",
+                    text = error ?: "Used to unlock Clarivault on launch.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                 )
